@@ -24,6 +24,30 @@
           "value": "这项比较将判定第 207 类的三个避免族是否具有相同的计数序列。原论文已证明前两个避免族等势。"
         }
       },
+      "review": {
+        "boundary_cases": "The abstract includes last index zero. The introduction uses nonzero indices for I-Wilf equivalence within its nonnegative domain. At last index zero both families contain the single one-entry zero word. At last index one both contain the two allowed words.",
+        "correspondence": {
+          "conclusion": "At every last index, the cardinality of the first Class 207 avoidance family equals that of the third. Table One determines the two pattern sets and the order in which they are written.",
+          "correspondence": "The frozen proposition uses a dependent function for the coordinate bounds, a strictly increasing triple of positions with two pairwise equivalences, and the natural cardinalities of the two finite avoidance subtypes.",
+          "definitions": "An inversion sequence has one bounded entry at each index from zero through the last index. A pattern occurs in an order-isomorphic subsequence. The avoidance family is the intersection over all prescribed patterns.",
+          "hypotheses": "The last index is a nonnegative integer. Entry bounds and order-isomorphism are built into the domain and occurrence predicate. The conjecture applies at every such index without a further hypothesis.",
+          "reviewer": "site-review-OPdmaUq2sam5z6EaKwqMQBhIWKqPc9a3xFYWBpu6nqQ",
+          "scope": "The target is the Class 207 item of Conjecture One. The other items in that conjecture address separate pairs of families. The bijection in Section Four, subsection ten, concerns the first and second families of Class 207.",
+          "source_statement": "Conjecture One in Section One on page two of Callan and Mansour’s paper asks for I-Wilf equivalence between the first and third Class 207 families. Table One on page twenty-eight identifies the same pair."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite types, strict monotonicity, list membership, and natural cardinality. The source definitions and the conjecture determine the proposition. The paper’s separate bijection supplies context for the class.",
+        "domains": "The last index ranges over the natural numbers. A finite index type of size one more than that last index supplies positions, and each entry ranges from zero through its own index. Each pattern is a word on three positions.",
+        "evidence": {
+          "audit_sha256": "e8890426dae1a12c7f05c78735275801c3c13002cfb4878bb6b10a55973dd1ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2116632bbaba36e63cdc2fe552669e965916ac7144ca620c7fb19078eaae0bf6"
+        },
+        "nonvacuity": "Each Class 207 family contains the all-zero sequence at every last index because every listed pattern has at least two distinct values. The comparison also applies to lengths that admit increasing triples of positions.",
+        "preparer": "site-publication-b924639714ec867d6c98fd086ecab18592075202",
+        "reviewer": "site-review-OPdmaUq2sam5z6EaKwqMQBhIWKqPc9a3xFYWBpu6nqQ",
+        "source_sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af",
+        "target_digest": "98f21d8eaf8822d50e97ed2a9c86f2e029aecfffabf0d9a6e679f0d6356aab01"
+      },
       "source": {
         "authors": [
           "David Callan",
@@ -35,7 +59,7 @@
         "revision": "b924639714ec867d6c98fd086ecab18592075202",
         "sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98f21d8eaf8822d50e97ed2a9c86f2e029aecfffabf0d9a6e679f0d6356aab01"
     }
   }

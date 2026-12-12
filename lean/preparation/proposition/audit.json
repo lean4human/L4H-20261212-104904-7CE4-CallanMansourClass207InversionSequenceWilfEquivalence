@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At position zero the sole possible entry is zero. Last index zero therefore has one entry, and last index one has two entries.",
+      "clause": "inversion-sequence-domain",
+      "conclusion": "The dependent function type represents precisely the inversion sequences used on page one and in both avoidance families.",
+      "definitions": "A coordinate of finite size one more than the position index represents exactly the integer entries between zero and that position index.",
+      "dependencies": "The representation uses finite natural indices and bounded finite values from Mathlib. The integer entries in the source are already nonnegative by definition.",
+      "hypotheses": "The entry bounds are enforced by the dependent codomain, so every element of the domain satisfies the defining inequalities.",
+      "nonvacuity": "The all-zero function gives an inversion sequence for every last index, including the least one.",
+      "quantifiers": "For every natural last index the domain has all positions from zero through that last index, each with its own bound.",
+      "scope_and_credit": "The sequence convention is stated by Callan and Mansour on page one. Using last index identifies its convention for length explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With fewer than three sequence entries there is no increasing triple. Equal letters in a longer sequence are handled by the equality equivalence.",
+      "clause": "pattern-occurrence",
+      "conclusion": "The occurrence predicate recognizes exactly the order-isomorphic subsequences of length three specified on page one.",
+      "definitions": "Strict monotonicity selects a subsequence in the original order. Comparing the selected values gives the same strict order and equality as in the pattern.",
+      "dependencies": "The predicate uses Mathlib’s strict monotonicity and ordinary order and equality on natural values of finite entries.",
+      "hypotheses": "The finite codomain of the selector keeps all chosen positions within the sequence, and strict monotonicity makes them distinct.",
+      "nonvacuity": "When the sequence has at least three entries, the index range admits triples. The equivalences then impose genuine conditions on the selected values.",
+      "quantifiers": "An occurrence exists when some increasing selection of three positions satisfies the two equivalences for every ordered pair of pattern positions.",
+      "scope_and_credit": "The definition specializes the order-isomorphism of Callan and Mansour on page one to the three-letter patterns of Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one or two entries no pattern occurrence is possible, and the subtype then contains every inversion sequence at that index.",
+      "clause": "simultaneous-avoidance",
+      "conclusion": "Natural cardinality counts the elements of the finite subtype of simultaneously avoiding sequences for each fixed last index.",
+      "definitions": "The subtype restricts the bounded coordinate functions by negating occurrence for each list member. This is the intersection of the individual avoidance sets.",
+      "dependencies": "The finite domain and each finite coordinate range make the dependent product finite. Restriction to a subtype preserves finiteness.",
+      "hypotheses": "Both collections consist of three-letter patterns, so the same occurrence predicate applies to every list member. The membership condition enforces all exclusions.",
+      "nonvacuity": "The all-zero sequence lies in both subtypes because each of the listed patterns uses at least two distinct values.",
+      "quantifiers": "For each pattern in the specified collection the sequence must have no occurrence of that pattern.",
+      "scope_and_credit": "The intersection construction is given on page one by Callan and Mansour, and each of the two lists specializes it to a family listed in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single zero word makes the counts equal at last index zero, so including that index preserves the force of the introduction’s definition.",
+      "clause": "class-207-cardinality",
+      "conclusion": "The left side excludes the digit patterns one zero zero, one zero one, one one zero, and two zero one. The right side excludes one zero one, one one zero, one two zero, and two one zero. The obligation is equality of their counts.",
+      "definitions": "The two cardinalities use the ordered triples of pattern ranks written in the first and third Class 207 rows of Table One.",
+      "dependencies": "The target proposition requires no extra enumeration identity. The original paper’s bijection concerns the first and second families, and Table Two records finite counts.",
+      "hypotheses": "Both sides use the same last index, bounded sequence domain, and occurrence relation. The conclusion requires no further hypothesis.",
+      "nonvacuity": "The obligation extends through all larger indices, where ordered triples can occur. The finite count table gives evidence for the conjecture at some indices.",
+      "quantifiers": "The displayed equality must hold for every natural last index. The index is never bounded by the reported numerical checks.",
+      "scope_and_credit": "This is the first-versus-third comparison proposed by David Callan and Toufik Mansour on page two and listed as still open on page twenty-eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2116632bbaba36e63cdc2fe552669e965916ac7144ca620c7fb19078eaae0bf6",
+  "repository": "lean4human/L4H-20261212-104904-7CE4-CallanMansourClass207InversionSequenceWilfEquivalence",
+  "reviewer_operation": "site-review-OPdmaUq2sam5z6EaKwqMQBhIWKqPc9a3xFYWBpu6nqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page-two Class 207 item of Conjecture One and the definitions on page one together specify the full claim. The frozen manuscript and target preserve the indexed sequence domain, both relations in order-isomorphism, simultaneous avoidance, both ordered lists of patterns, and the equality at every last index. The zero case is included in the abstract and is immediate under the introduction’s convention. Table One on page twenty-eight singles out the same first and third families, and the bijection on pages forty-nine and fifty addresses the first and second families.",
+  "source_digest": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af",
+  "target_id": "proposition"
+}

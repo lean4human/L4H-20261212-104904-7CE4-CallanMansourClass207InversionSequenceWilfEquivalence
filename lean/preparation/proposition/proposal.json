@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An inversion sequence $e=(e_0,\\ldots,e_n)$ has integer entries with $0\\le e_i\\le i$ for every $i\\in\\{0,\\ldots,n\\}$. The index $n$ is its last index, so the sequence has $n+1$ entries.",
+      "id": "inversion-sequence-domain",
+      "lean_fragment": "  let occurs := fun (n : ℕ) (e : (i : Fin (n + 1)) → Fin (i.val + 1))\n      (p : Fin 3 → ℕ) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern $p=p_0p_1p_2$ occurs in $e$ if there are indices $0\\le i_0<i_1<i_2\\le n$ such that for every $a,b\\in\\{0,1,2\\}$,\n$$\ne_{i_a}<e_{i_b}\\iff p_a<p_b,\n\\qquad\ne_{i_a}=e_{i_b}\\iff p_a=p_b.\n$$",
+      "id": "pattern-occurrence",
+      "lean_fragment": "    ∃ f : Fin 3 → Fin (n + 1), StrictMono f ∧\n      ∀ a b : Fin 3,\n        ((e (f a)).val < (e (f b)).val ↔ p a < p b) ∧\n        ((e (f a)).val = (e (f b)).val ↔ p a = p b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_n(P)$ be the set of inversion sequences $e=(e_0,\\ldots,e_n)$ that avoid every pattern in $P$.",
+      "id": "simultaneous-avoidance",
+      "lean_fragment": "  let count := fun (n : ℕ) (patterns : List (Fin 3 → ℕ)) =>\n    Nat.card {e : ((i : Fin (n + 1)) → Fin (i.val + 1)) //\n      ∀ p ∈ patterns, ¬ occurs n e p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the I-Wilf equivalence conjectured by Callan and Mansour for Class 207. For every integer $n\\ge 0$,\n$$\n\\bigl|I_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|I_n(\\{101,110,120,210\\})\\bigr|.\n$$",
+      "id": "class-207-cardinality",
+      "lean_fragment": "  ∀ n : ℕ,\n    count n [![1, 0, 0], ![1, 0, 1], ![1, 1, 0], ![2, 0, 1]] =\n      count n [![1, 0, 1], ![1, 1, 0], ![1, 2, 0], ![2, 1, 0]]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b924639714ec867d6c98fd086ecab18592075202",
+  "reading": {
+    "en": {
+      "contribution": "This formalization states that the first and third families have equal cardinalities for every nonnegative last index. It encodes pattern occurrence by ordered positions and preserves both strict order and equality among their entries.",
+      "credit": "David Callan and Toufik Mansour proposed the Class 207 comparison in Conjecture One of their 2023 paper, reported numerical checks through last index thirteen, and proved the separate equivalence of the first two families by a bijection.",
+      "motivation": "Comparing the first and third avoidance families in Class 207 would determine whether all three families have the same counting sequence. The paper establishes equality for the first two families.",
+      "statement": "Let $I_n(P)$ be the set of inversion sequences $e=(e_0,\\ldots,e_n)$ that avoid every pattern in $P$.\n\nProve or disprove the I-Wilf equivalence conjectured by Callan and Mansour for Class 207. For every integer $n\\ge 0$,\n$$\n\\bigl|I_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|I_n(\\{101,110,120,210\\})\\bigr|.\n$$",
+      "title": "I-Wilf equivalence for inversion sequences in Callan and Mansour’s Class 207"
+    },
+    "zh": {
+      "contribution": "这一形式化陈述要求第一和第三个避免族对每个非负末下标都等势。模式出现由依次选取的三个位置定义，并同时保留所选各项之间的严格大小和相等关系。",
+      "credit": "David Callan 与 Toufik Mansour 在 2023 年论文的猜想一中提出第 207 类的比较，报告了截至末下标十三的数值核对，并给出前两个避免族之间的双射。",
+      "motivation": "比较第 207 类第一和第三个避免族的计数，可以判定这一类的三个避免族是否共享同一计数序列。论文已证明前两个避免族等势。",
+      "statement": "记 $I_n(P)$ 为避开 $P$ 中每个模式的逆序序列 $e=(e_0,\\ldots,e_n)$ 所成的集合。\n\n请证明或否证 Callan 与 Mansour 对第 207 类提出的 I-Wilf 等价猜想。对每个整数 $n\\ge 0$，都有\n$$\n\\bigl|I_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|I_n(\\{101,110,120,210\\})\\bigr|.\n$$",
+      "title": "Callan 与 Mansour 的逆序序列第 207 类 I-Wilf 等价猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-104904-7CE4-CallanMansourClass207InversionSequenceWilfEquivalence",
+  "review_scope": {
+    "boundary_cases": "The abstract includes last index zero. The introduction uses nonzero indices for I-Wilf equivalence within its nonnegative domain. At last index zero both families contain the single one-entry zero word. At last index one both contain the two allowed words.",
+    "correspondence": {
+      "conclusion": "At every last index, the cardinality of the first Class 207 avoidance family equals that of the third. Table One determines the two pattern sets and the order in which they are written.",
+      "correspondence": "The frozen proposition uses a dependent function for the coordinate bounds, a strictly increasing triple of positions with two pairwise equivalences, and the natural cardinalities of the two finite avoidance subtypes.",
+      "definitions": "An inversion sequence has one bounded entry at each index from zero through the last index. A pattern occurs in an order-isomorphic subsequence. The avoidance family is the intersection over all prescribed patterns.",
+      "hypotheses": "The last index is a nonnegative integer. Entry bounds and order-isomorphism are built into the domain and occurrence predicate. The conjecture applies at every such index without a further hypothesis.",
+      "reviewer": "site-review-OPdmaUq2sam5z6EaKwqMQBhIWKqPc9a3xFYWBpu6nqQ",
+      "scope": "The target is the Class 207 item of Conjecture One. The other items in that conjecture address separate pairs of families. The bijection in Section Four, subsection ten, concerns the first and second families of Class 207.",
+      "source_statement": "Conjecture One in Section One on page two of Callan and Mansour’s paper asks for I-Wilf equivalence between the first and third Class 207 families. Table One on page twenty-eight identifies the same pair."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite types, strict monotonicity, list membership, and natural cardinality. The source definitions and the conjecture determine the proposition. The paper’s separate bijection supplies context for the class.",
+    "domains": "The last index ranges over the natural numbers. A finite index type of size one more than that last index supplies positions, and each entry ranges from zero through its own index. Each pattern is a word on three positions.",
+    "nonvacuity": "Each Class 207 family contains the all-zero sequence at every last index because every listed pattern has at least two distinct values. The comparison also applies to lengths that admit increasing triples of positions.",
+    "preparer": "site-publication-b924639714ec867d6c98fd086ecab18592075202",
+    "reviewer": "site-review-OPdmaUq2sam5z6EaKwqMQBhIWKqPc9a3xFYWBpu6nqQ",
+    "source_sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af",
+    "target_digest": "98f21d8eaf8822d50e97ed2a9c86f2e029aecfffabf0d9a6e679f0d6356aab01"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Callan",
+      "Toufik Mansour"
+    ],
+    "locator": "Section One, page two, Conjecture One, Class 207.",
+    "path": "README.md",
+    "prior_credit": "Callan and Mansour proposed the conjecture and reported numerical checks through last index thirteen. In the same paper they proved the equivalence of the first and second avoidance classes in Class 207 by a bijection.",
+    "revision": "b924639714ec867d6c98fd086ecab18592075202",
+    "sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af"
+  },
+  "source_digest": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af",
+  "sources": {
+    "README.md": {
+      "sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let occurs := fun (n : ℕ) (e : (i : Fin (n + 1)) → Fin (i.val + 1))\n      (p : Fin 3 → ℕ) =>\n    ∃ f : Fin 3 → Fin (n + 1), StrictMono f ∧\n      ∀ a b : Fin 3,\n        ((e (f a)).val < (e (f b)).val ↔ p a < p b) ∧\n        ((e (f a)).val = (e (f b)).val ↔ p a = p b)\n  let count := fun (n : ℕ) (patterns : List (Fin 3 → ℕ)) =>\n    Nat.card {e : ((i : Fin (n + 1)) → Fin (i.val + 1)) //\n      ∀ p ∈ patterns, ¬ occurs n e p}\n  ∀ n : ℕ,\n    count n [![1, 0, 0], ![1, 0, 1], ![1, 1, 0], ![2, 0, 1]] =\n      count n [![1, 0, 1], ![1, 1, 0], ![1, 2, 0], ![2, 1, 0]]\n",
+    "state": "preparing",
+    "target_digest": "98f21d8eaf8822d50e97ed2a9c86f2e029aecfffabf0d9a6e679f0d6356aab01"
+  },
+  "target_id": "proposition"
+}

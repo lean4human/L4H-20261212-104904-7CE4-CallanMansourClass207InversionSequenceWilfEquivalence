@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-104904-7CE4-CallanMansourClass207InversionSequenceWilfEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I_n(P)$ be the set of inversion sequences $e=(e_0,\\ldots,e_n)$ that avoid every pattern in $P$.\n\nProve or disprove the I-Wilf equivalence conjectured by Callan and Mansour for Class 207. For every integer $n\\ge 0$,\n$$\n\\bigl|I_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|I_n(\\{101,110,120,210\\})\\bigr|.\n$$",
+          "title": "I-Wilf equivalence for inversion sequences in Callan and Mansour’s Class 207",
+          "value": "This comparison would decide whether the three avoidance families in Class 207 have the same counting sequence. The original paper proves equality for the first two families."
+        },
+        "zh": {
+          "statement": "记 $I_n(P)$ 为避开 $P$ 中每个模式的逆序序列 $e=(e_0,\\ldots,e_n)$ 所成的集合。\n\n请证明或否证 Callan 与 Mansour 对第 207 类提出的 I-Wilf 等价猜想。对每个整数 $n\\ge 0$，都有\n$$\n\\bigl|I_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|I_n(\\{101,110,120,210\\})\\bigr|.\n$$",
+          "title": "Callan 与 Mansour 的逆序序列第 207 类 I-Wilf 等价猜想",
+          "value": "这项比较将判定第 207 类的三个避免族是否具有相同的计数序列。原论文已证明前两个避免族等势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Callan",
+          "Toufik Mansour"
+        ],
+        "locator": "Section One, page two, Conjecture One, Class 207.",
+        "path": "README.md",
+        "prior_credit": "Callan and Mansour proposed the conjecture and reported numerical checks through last index thirteen. In the same paper they proved the equivalence of the first and second avoidance classes in Class 207 by a bijection.",
+        "revision": "b924639714ec867d6c98fd086ecab18592075202",
+        "sha256": "63d376c9f7a590ed52902671e0b1b07d66de2b7e0b6fcbe9deb7947a496724af"
+      },
+      "state": "preparing",
+      "target_digest": "98f21d8eaf8822d50e97ed2a9c86f2e029aecfffabf0d9a6e679f0d6356aab01"
+    }
+  }
 }
